@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-msg="title"></title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <main class="grid gap-3" inert>
+    <header class="flex items-center gap-2">
+      <img src="icons/icon-32.png" alt="" width="26" height="26">
+      <h1 class="text-base font-semibold tracking-tight" data-msg="title"></h1>
+    </header>
+    <section>
+      <div class="result flex items-center">
+        <div id="password" role="textbox" aria-readonly="true" tabindex="0" dir="ltr" spellcheck="false"></div>
+        <button id="visibility">
+          <svg viewBox="0 0 24 24"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3L21 21"/></svg>
+        </button>
+        <button id="generate" aria-keyshortcuts="Alt+R">
+          <svg viewBox="0 0 24 24"><path d="M20 4v5h-5M4 20v-5h5M5 9a7.5 7.5 0 0 1 12.5-2.5L20 9M4 15l2.5 2.5A7.5 7.5 0 0 0 19 15"/></svg>
+        </button>
+      </div>
+      <div id="strength" class="flex items-center gap-2">
+        <div class="meter flex flex-1 gap-1"><i></i><i></i><i></i><i></i></div>
+        <b id="rating"></b><span id="bits"></span>
+      </div>
+      <button id="copy" class="btn w-full" disabled>
+        <svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+        <span id="copyText" aria-live="polite"></span>
+      </button>
+      <p role="status" id="status"></p>
+      <p role="alert" id="storageError"></p>
+    </section>
+    <form class="grid gap-3" autocomplete="off">
+      <fieldset id="formats" class="flex">
+        <label><input type="radio" name="format" value="custom" checked><span data-msg="custom"></span></label>
+        <label><input type="radio" name="format" value="apple"><span>Apple</span></label>
+        <label><input type="radio" name="format" value="phrase"><span data-msg="phrase"></span></label>
+        <label><input type="radio" name="format" value="pin"><span>PIN</span></label>
+      </fieldset>
+      <div id="sizes">
+        <div class="flex items-center justify-between">
+          <label for="amount" class="font-semibold" id="sizeLabel"></label>
+          <div class="stepper flex">
+            <button type="button" id="minus">−</button>
+            <input id="amount" type="number" required>
+            <button type="button" id="plus">+</button>
+          </div>
+        </div>
+        <input id="slider" type="range" class="block w-full mt-1" aria-labelledby="sizeLabel">
+      </div>
+      <div id="custom" class="grid gap-3">
+        <div class="grid grid-cols-2 gap-2">
+          <label><input type="checkbox" id="uppercase" checked><span data-msg="uppercase"></span></label>
+          <label><input type="checkbox" id="lowercase" checked><span data-msg="lowercase"></span></label>
+          <label><input type="checkbox" id="digits" checked><span data-msg="digits"></span></label>
+          <label><input type="checkbox" id="special" checked><span data-msg="special"></span></label>
+        </div>
+        <details>
+          <summary class="cursor-pointer font-medium" data-msg="advanced"></summary>
+          <label class="my-2"><input type="checkbox" id="exclude"><span data-msg="exclude"></span><code>0O1lI</code></label>
+          <label class="flex items-center justify-between"><span data-msg="symbols"></span><input id="symbols" maxlength="32" value="!@$-&" spellcheck="false"></label>
+        </details>
+      </div>
+      <p id="apple" data-msg="apple" hidden></p>
+      <div id="phrase" class="grid grid-cols-2 gap-2" hidden>
+        <label class="grid"><span data-msg="language"></span><select id="language"><option value="it">Italiano</option><option value="en">English</option></select></label>
+        <label class="grid"><span data-msg="separator"></span><select id="separator"><option>-</option><option>_</option><option>.</option><option value=" " data-msg="space"></option></select></label>
+        <label><input type="checkbox" id="caps"><span data-msg="caps"></span></label>
+        <label><input type="checkbox" id="number"><span data-msg="number"></span></label>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+  "title": {
+    "message": "Password generator"
+  },
+  "description": {
+    "message": "Generate passwords, passphrases and PINs on your device."
+  },
+  "menu": {
+    "message": "Generate a password…"
+  },
+  "format": {
+    "message": "Format"
+  },
+  "custom": {
+    "message": "Random"
+  },
+  "phrase": {
+    "message": "Phrase"
+  },
+  "result": {
+    "message": "Result"
+  },
+  "hide": {
+    "message": "Hide"
+  },
+  "show": {
+    "message": "Show"
+  },
+  "refresh": {
+    "message": "Regenerate (Alt+R)"
+  },
+  "copy": {
+    "message": "Copy password"
+  },
+  "copyPin": {
+    "message": "Copy PIN"
+  },
+  "copyPhrase": {
+    "message": "Copy phrase"
+  },
+  "copied": {
+    "message": "Copied!"
+  },
+  "failed": {
+    "message": "Copy failed. Reveal and select the text to copy it."
+  },
+  "length": {
+    "message": "Length"
+  },
+  "count": {
+    "message": "Words"
+  },
+  "digits": {
+    "message": "Digits"
+  },
+  "uppercase": {
+    "message": "Uppercase"
+  },
+  "lowercase": {
+    "message": "Lowercase"
+  },
+  "special": {
+    "message": "Symbols"
+  },
+  "advanced": {
+    "message": "Advanced options"
+  },
+  "exclude": {
+    "message": "Exclude similar characters"
+  },
+  "symbols": {
+    "message": "Allowed symbols"
+  },
+  "invalid": {
+    "message": "Use ASCII punctuation only, without spaces."
+  },
+  "empty": {
+    "message": "Select at least one character type."
+  },
+  "language": {
+    "message": "Dictionary"
+  },
+  "separator": {
+    "message": "Separator"
+  },
+  "space": {
+    "message": "Space"
+  },
+  "caps": {
+    "message": "Capitalize words"
+  },
+  "number": {
+    "message": "Add two digits"
+  },
+  "apple": {
+    "message": "Three groups of six characters with one uppercase letter and one digit in total."
+  },
+  "weak": {
+    "message": "Weak"
+  },
+  "fair": {
+    "message": "Moderate"
+  },
+  "strong": {
+    "message": "Strong"
+  },
+  "excellent": {
+    "message": "Very strong"
+  },
+  "warning": {
+    "message": "Easy to guess. Increase the length."
+  },
+  "pinWarning": {
+    "message": "Use a PIN only where a numeric code is required."
+  },
+  "storageError": {
+    "message": "Local preferences unavailable."
+  },
+  "error": {
+    "message": "Generation failed."
+  },
+  "entropy": {
+    "message": "Estimated entropy of possible combinations"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "title": {
+    "message": "Generatore di password"
+  },
+  "description": {
+    "message": "Crea password, passphrase e PIN sul dispositivo."
+  },
+  "menu": {
+    "message": "Genera una password…"
+  },
+  "format": {
+    "message": "Formato"
+  },
+  "custom": {
+    "message": "Casuale"
+  },
+  "phrase": {
+    "message": "Frase"
+  },
+  "result": {
+    "message": "Risultato"
+  },
+  "hide": {
+    "message": "Nascondi"
+  },
+  "show": {
+    "message": "Mostra"
+  },
+  "refresh": {
+    "message": "Rigenera (Alt+R)"
+  },
+  "copy": {
+    "message": "Copia password"
+  },
+  "copyPin": {
+    "message": "Copia PIN"
+  },
+  "copyPhrase": {
+    "message": "Copia frase"
+  },
+  "copied": {
+    "message": "Copiato!"
+  },
+  "failed": {
+    "message": "Copia non riuscita. Mostra e seleziona il testo per copiarlo."
+  },
+  "length": {
+    "message": "Lunghezza"
+  },
+  "count": {
+    "message": "Parole"
+  },
+  "digits": {
+    "message": "Numeri"
+  },
+  "uppercase": {
+    "message": "Maiuscole"
+  },
+  "lowercase": {
+    "message": "Minuscole"
+  },
+  "special": {
+    "message": "Simboli"
+  },
+  "advanced": {
+    "message": "Opzioni avanzate"
+  },
+  "exclude": {
+    "message": "Escludi caratteri simili"
+  },
+  "symbols": {
+    "message": "Simboli consentiti"
+  },
+  "invalid": {
+    "message": "Inserisci solo simboli ASCII, senza spazi."
+  },
+  "empty": {
+    "message": "Seleziona almeno un tipo di carattere."
+  },
+  "language": {
+    "message": "Dizionario"
+  },
+  "separator": {
+    "message": "Separatore"
+  },
+  "space": {
+    "message": "Spazio"
+  },
+  "caps": {
+    "message": "Iniziali maiuscole"
+  },
+  "number": {
+    "message": "Aggiungi due cifre"
+  },
+  "apple": {
+    "message": "Tre gruppi di sei caratteri con una maiuscola e una cifra in totale."
+  },
+  "weak": {
+    "message": "Debole"
+  },
+  "fair": {
+    "message": "Moderata"
+  },
+  "strong": {
+    "message": "Forte"
+  },
+  "excellent": {
+    "message": "Molto forte"
+  },
+  "warning": {
+    "message": "Facile da indovinare. Aumenta la lunghezza."
+  },
+  "pinWarning": {
+    "message": "Usa il PIN solo dove è richiesto un codice numerico."
+  },
+  "storageError": {
+    "message": "Preferenze locali non disponibili."
+  },
+  "error": {
+    "message": "Generazione non riuscita."
+  },
+  "entropy": {
+    "message": "Entropia stimata delle combinazioni possibili"
+  }
+}
