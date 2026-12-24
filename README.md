@@ -2,6 +2,9 @@
 
 Estensione Manifest V3 per Chrome 127+ e browser basati su Chromium compatibili, incluso Brave. Interfaccia italiana o inglese secondo la lingua del browser, con tema di sistema.
 
+![Password casuale di 16 caratteri in tema chiaro](docs/custom.png)
+![Frase di sei parole italiane in tema scuro](docs/phrase.png)
+
 ## Installazione
 
 Apri `brave://extensions` o `chrome://extensions`, attiva **Modalità sviluppatore** e scegli **Carica estensione non pacchettizzata**. Seleziona solo la cartella `extension`, che contiene già CSS e dizionari. Per aggiornare un'installazione locale premi **Ricarica** sulla scheda dell'estensione e controlla i nuovi permessi.
