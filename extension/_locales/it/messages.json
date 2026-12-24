@@ -51,13 +51,13 @@
     "message": "Parole"
   },
   "digits": {
-    "message": "Numeri"
+    "message": "0-9"
   },
   "uppercase": {
-    "message": "Maiuscole"
+    "message": "A-Z"
   },
   "lowercase": {
-    "message": "Minuscole"
+    "message": "a-z"
   },
   "special": {
     "message": "Simboli"
