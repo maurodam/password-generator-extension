@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
+@source "../it.html";
 @source "../js/app.js";
 
 @font-face {

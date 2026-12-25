@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="it" class="scroll-smooth motion-reduce:scroll-auto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Generatore di password per Chrome e Brave</title>
+  <meta name="description" content="Questa estensione per Chrome e Brave crea password casuali sul dispositivo e mostra una stima in bit della loro robustezza.">
+  <meta name="theme-color" content="#ffcf24">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="it" href="it.html">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/words.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body class="overflow-x-clip bg-sun font-sans text-lg/normal text-ink">
+
+  <header class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-gutter py-4.5">
+    <div class="flex items-center gap-3 font-bold">
+      <img src="assets/icon.png" alt="" width="36" height="36" class="rounded-[9px]">
+      <span>Generatore di password</span>
+    </div>
+    <nav aria-label="Principale" class="flex flex-wrap gap-x-6.5 text-base font-medium [&_a]:py-2.5 [&_a:hover]:underline [&_a]:underline-offset-4">
+      <a href="#formati">Formati</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#installa">Installazione</a>
+      <a href="https://github.com/maurodam/password-generator-extension">GitHub</a>
+      <span class="flex items-center gap-3">
+        <a href="index.html" lang="en" hreflang="en" aria-label="English">EN</a>
+        <a href="it.html" lang="it" hreflang="it" aria-label="Italiano" aria-current="page" class="font-bold underline">IT</a>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <div class="px-gutter pt-[clamp(20px,2.6vw,36px)] pb-18">
+      <h1 class="font-display text-hero/none tracking-[-0.02em] text-balance">Crea password casuali senza uscire dal browser</h1>
+      <div class="mt-7 mb-9 flex flex-wrap items-center justify-between gap-x-16 gap-y-6">
+        <p class="max-w-160 flex-[1_1_300px] text-[21px]/[1.45]">Questa estensione per Chrome e Brave mostra una stima in bit della robustezza di ogni password. I risultati vengono generati sul dispositivo e non vengono salvati in una cronologia.</p>
+        <a href="https://github.com/maurodam/password-generator-extension/archive/refs/heads/main.zip" class="inline-flex min-h-16 items-center rounded-full bg-ink px-8.5 text-xl font-bold text-white hover:bg-ink/85">Scarica il file ZIP</a>
+      </div>
+
+      <!-- Demo: the reels on the left mirror the popup on the right. -->
+      <section id="demo" aria-label="Prova il generatore" class="on-dark flex flex-wrap gap-[clamp(16px,1.9vw,28px)] rounded-[clamp(24px,3vw,44px)] bg-ink p-[clamp(12px,1.9vw,28px)] text-white">
+        <div class="flex min-w-0 flex-[999_1_min(560px,100%)] flex-col gap-[clamp(14px,1.6vw,22px)]">
+          <div id="reels" aria-hidden="true" class="code grid min-h-[clamp(280px,34vw,480px)] flex-auto auto-rows-fr grid-cols-[repeat(var(--cols,1),minmax(0,1fr))] gap-(--gap) text-ink"></div>
+          <div class="flex flex-wrap items-center gap-x-7 gap-y-3.5">
+            <button type="button" data-regenerate class="min-h-19 rounded-full bg-tomato px-11 font-display text-[28px] text-ink enabled:hover:bg-sun">Rigenera</button>
+            <ul class="flex flex-wrap gap-x-5.5 gap-y-2 text-base [&>li]:flex [&>li]:items-center [&>li]:gap-2">
+              <li><span class="size-4.5 rounded-[5px] bg-white"></span>Lettere</li>
+              <li><span class="size-4.5 rounded-[5px] bg-sky"></span>Cifre</li>
+              <li><span class="size-4.5 rounded-[5px] bg-candy"></span>Simboli</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mx-auto min-h-125 max-w-97.5 min-w-0 flex-[1_1_min(350px,100%)]">
+          <div class="flex min-h-11 items-center justify-between gap-4 text-base">
+            <strong class="font-medium">Prova il popup</strong>
+            <button type="button" id="theme" class="min-h-11 underline underline-offset-4">Passa al tema scuro</button>
+          </div>
+
+          <div id="popup" data-theme="light" class="popup grid gap-3 rounded-xl bg-(--panel) p-4 font-[system-ui,sans-serif] text-sm/[1.45] text-(--accent)">
+            <div class="flex items-center gap-2">
+              <img src="assets/icon.png" alt="" width="26" height="26">
+              <span class="text-base font-semibold tracking-tight">Generatore di password</span>
+            </div>
+
+            <div>
+              <div class="flex items-center rounded-xl bg-(--surface) py-2.5 pr-1.5 pl-3">
+                <div id="result" tabindex="0" role="textbox" aria-readonly="true" aria-label="Risultato" class="max-h-25 min-h-6.5 min-w-0 flex-1 overflow-auto font-[ui-monospace,Menlo,monospace] text-[19px]/6.5 font-semibold wrap-anywhere whitespace-pre-wrap select-all data-long:text-base/5"></div>
+                <button type="button" id="mask" aria-label="Nascondi" title="Nascondi" class="grid size-8.5 flex-none place-items-center rounded-lg text-(--muted) enabled:hover:bg-(--panel) enabled:hover:text-(--accent)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4.75 fill-none stroke-current stroke-[1.8] [stroke-linecap:round]"><path d="M2 12Q12 -4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="mask-slash" d="M3 3L21 21" class="hidden"/></svg>
+                </button>
+                <button type="button" data-regenerate aria-label="Rigenera (Alt+R)" title="Rigenera (Alt+R)" class="grid size-8.5 flex-none place-items-center rounded-lg text-(--muted) enabled:hover:bg-(--panel) enabled:hover:text-(--accent)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4.75 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]"><path d="M20 4v5h-5M4 20v-5h5M5 9a7.5 7.5 0 0 1 12.5-2.5L20 9M4 15l2.5 2.5A7.5 7.5 0 0 0 19 15"/></svg>
+                </button>
+              </div>
+              <div id="strength" class="my-2.5 flex items-center gap-2 text-[13px] text-(--muted) [&[hidden]]:hidden">
+                <div id="meter" class="flex flex-1 gap-1 *:h-1.5 *:flex-1 *:rounded *:bg-(--surface)"><span></span><span></span><span></span><span></span></div>
+                <b id="rating" class="font-semibold"></b>
+                <span><span data-bits></span> bit</span>
+              </div>
+              <button type="button" id="copy" class="mt-2.5 flex h-10.5 w-full items-center justify-center gap-2 rounded-[10px] bg-(--accent) text-[15px] font-semibold text-(--on-accent) data-done:bg-[#097553] data-done:text-white">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="size-4.75 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round]"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>
+                <span id="copy-label" aria-live="polite">Copia password</span>
+              </button>
+              <p id="status" role="status" class="mt-2 text-[13px] text-(--warn) empty:mt-0"></p>
+            </div>
+
+            <div role="radiogroup" aria-label="Formato" class="flex rounded-[9px] bg-(--surface) p-1 text-center font-[550] text-(--muted) *:relative *:flex-1 *:cursor-pointer [&_input]:absolute [&_input]:opacity-0 [&_span]:block [&_span]:rounded-md [&_span]:py-1.5 [&_:checked+span]:bg-(--panel) [&_:checked+span]:text-(--accent) [&_:focus-visible+span]:outline-2 [&_:focus-visible+span]:outline-(--accent)">
+              <label><input type="radio" name="format" value="custom" checked><span>Casuale</span></label>
+              <label><input type="radio" name="format" value="apple"><span>Apple</span></label>
+              <label><input type="radio" name="format" value="phrase"><span>Frase</span></label>
+              <label><input type="radio" name="format" value="pin"><span>PIN</span></label>
+            </div>
+
+            <div id="size-field">
+              <div class="flex items-center justify-between">
+                <label id="size-label" for="amount" class="font-semibold">Lunghezza</label>
+                <div class="flex rounded-[9px] bg-(--surface) p-0.5">
+                  <button type="button" data-step="-1" aria-label="Diminuisci" class="grid h-7 w-8.5 place-items-center rounded-lg text-lg text-(--muted) enabled:hover:bg-(--panel) enabled:hover:text-(--accent)">−</button>
+                  <input id="amount" type="number" class="w-10.5 text-center font-semibold">
+                  <button type="button" data-step="1" aria-label="Aumenta" class="grid h-7 w-8.5 place-items-center rounded-lg text-lg text-(--muted) enabled:hover:bg-(--panel) enabled:hover:text-(--accent)">+</button>
+                </div>
+              </div>
+              <input id="size" type="range" aria-labelledby="size-label" class="mt-1 block h-5.5 w-full">
+            </div>
+
+            <div data-options="custom" class="grid gap-3 [&[hidden]]:hidden">
+              <div class="grid grid-cols-2 gap-2 *:flex *:min-h-7 *:cursor-pointer *:items-center *:gap-2 [&_input]:size-4.25">
+                <label><input type="checkbox" data-flag="lowercase" checked>a-z</label>
+                <label><input type="checkbox" data-flag="uppercase" checked>A-Z</label>
+                <label><input type="checkbox" data-flag="digits" checked>0-9</label>
+                <label><input type="checkbox" data-flag="special" checked>Simboli</label>
+              </div>
+              <details>
+                <summary class="cursor-pointer font-medium">Opzioni avanzate</summary>
+                <label class="my-2 flex min-h-7 cursor-pointer items-center gap-2"><input type="checkbox" data-flag="exclude" class="size-4.25">Escludi caratteri simili <code class="font-[ui-monospace,Menlo,monospace] text-(--muted)">0O1lI</code></label>
+                <label class="flex items-center justify-between">Simboli consentiti <input id="symbols" maxlength="32" value="!@$-&amp;" spellcheck="false" autocomplete="off" class="w-[48%] rounded-[9px] bg-(--surface) px-2.5 py-1.75 font-[ui-monospace,Menlo,monospace] disabled:opacity-50"></label>
+              </details>
+            </div>
+            <p data-options="apple" hidden class="text-(--muted)">Tre gruppi di sei caratteri con una maiuscola e una cifra in totale.</p>
+            <div data-options="phrase" hidden class="grid grid-cols-2 gap-2 [&[hidden]]:hidden">
+              <label class="grid">Dizionario
+                <select id="language" class="rounded-[9px] bg-(--surface) px-2.5 py-1.75"><option value="it">Italiano</option><option value="en">English</option></select>
+              </label>
+              <label class="grid">Separatore
+                <select id="separator" class="rounded-[9px] bg-(--surface) px-2.5 py-1.75"><option value="-">-</option><option value="_">_</option><option value=".">.</option><option value=" ">Spazio</option></select>
+              </label>
+              <label class="flex min-h-7 cursor-pointer items-center gap-2"><input type="checkbox" data-flag="caps" class="size-4.25">Iniziali maiuscole</label>
+              <label class="flex min-h-7 cursor-pointer items-center gap-2"><input type="checkbox" data-flag="number" class="size-4.25">Aggiungi due cifre</label>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-label="Stima del risultato" class="bg-candy pt-22">
+      <div class="flex flex-wrap items-end justify-between gap-x-18 gap-y-8 px-gutter">
+        <div>
+          <p class="text-[22px] font-medium">La stima di questo risultato è di</p>
+          <p class="font-display text-bits/[.95] tracking-[-0.03em] whitespace-nowrap"><span data-bits></span> bit</p>
+        </div>
+        <div class="max-w-117.5 flex-[1_1_300px] pb-3.5">
+          <p id="drawn" class="font-medium"></p>
+          <p id="formula" class="code my-1.5 text-formula/normal"></p>
+          <p id="formula-note"></p>
+          <p id="total-label" class="mt-4.5"></p>
+          <p id="total" class="code mt-1.5 text-formula/normal"></p>
+          <p class="mt-5">La stima è il logaritmo in base due di questo numero, arrotondato per difetto. Il valore non indica il tempo necessario per violare un account.</p>
+        </div>
+      </div>
+      <div aria-hidden="true" class="relative mt-16 pt-8.5">
+        <svg id="marker" viewBox="0 0 36 62" class="absolute top-0 z-1 -ml-4.5 h-15.5 w-9 transition-[left] duration-600 ease-out motion-reduce:transition-none"><path d="M18 62L4 28A18 18 0 1 1 32 28Z" class="fill-ink"/><circle cx="18" cy="17" r="7" class="fill-white"/></svg>
+        <!-- Bands are proportional to their width in bits, up to 128. -->
+        <div class="flex text-[clamp(12px,1.5vw,21px)]/[1.2] font-bold *:flex *:h-32 *:min-w-0 *:flex-col *:justify-end *:px-[clamp(5px,1vw,16px)] *:pb-3.5 [&_small]:text-[1em] [&_small]:font-normal">
+          <div class="flex-40 bg-tomato">Debole<small>0</small></div>
+          <div class="flex-24 bg-sun">Moderata<small>40</small></div>
+          <div class="flex-16 bg-sky">Forte<small>64</small></div>
+          <div class="flex-48 bg-mint">Molto forte<small>80 o più</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="formati" class="bg-white">
+      <div class="px-gutter pt-26 pb-14">
+        <h2 class="title">Puoi scegliere tra quattro formati</h2>
+        <p class="mt-7 text-xl">Per ogni formato è indicata la stima che si ottiene con le opzioni iniziali.</p>
+      </div>
+
+      <article class="flex flex-wrap items-center gap-x-12 gap-y-5 bg-sun px-gutter pt-9 pb-10">
+        <div class="min-w-0 flex-[999_1_min(560px,100%)]">
+          <h3 class="text-[22px] font-bold">Casuale</h3>
+          <p class="code mt-2.5 mb-3 text-sample/[1.15] wrap-anywhere">8W-Ch5-RRKgyEfjI</p>
+          <p class="max-w-160">Il generatore sceglie da 4 a 128 caratteri tra le categorie che selezioni. Un'opzione avanzata esclude i caratteri simili, come lo zero e la lettera O.</p>
+        </div>
+        <div class="flex flex-[0_0_276px] flex-col items-start gap-3">
+          <strong class="text-3xl/[1.1] font-bold">96 bit</strong>
+          <a href="#demo" data-try="custom" class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium whitespace-nowrap text-white hover:bg-ink/85">Prova la password casuale</a>
+        </div>
+      </article>
+
+      <article class="flex flex-wrap items-center gap-x-12 gap-y-5 bg-sky px-gutter pt-9 pb-10">
+        <div class="min-w-0 flex-[999_1_min(560px,100%)]">
+          <h3 class="text-[22px] font-bold">Apple</h3>
+          <p class="code mt-2.5 mb-3 text-sample/[1.15]">toNuvx-<wbr>bnwglw-<wbr>oupke7</p>
+          <p class="max-w-160">La password è composta da tre blocchi di sei caratteri, che contengono in totale una maiuscola e una cifra. In questo formato la lunghezza è fissa.</p>
+        </div>
+        <div class="flex flex-[0_0_276px] flex-col items-start gap-3">
+          <strong class="text-3xl/[1.1] font-bold">91 bit</strong>
+          <a href="#demo" data-try="apple" class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium whitespace-nowrap text-white hover:bg-ink/85">Prova la password Apple</a>
+        </div>
+      </article>
+
+      <article class="flex flex-wrap items-center gap-x-12 gap-y-5 bg-mint px-gutter pt-9 pb-10">
+        <div class="min-w-0 flex-[999_1_min(560px,100%)]">
+          <h3 class="text-[22px] font-bold">Frase</h3>
+          <p class="code mt-2.5 mb-3 text-phrase/[1.15]">fastoso-<wbr>sosta-<wbr>lattuga-<wbr>cocco-<wbr>raschiato-<wbr>rilevato</p>
+          <p class="max-w-160">Una frase contiene da 4 a 10 parole, che vengono estratte da un dizionario italiano o inglese. Le opzioni permettono di cambiare il separatore e di usare le iniziali maiuscole. Se serve, puoi aggiungere due cifre finali.</p>
+        </div>
+        <div class="flex flex-[0_0_276px] flex-col items-start gap-3">
+          <strong class="text-3xl/[1.1] font-bold">66 bit</strong>
+          <a href="#demo" data-try="phrase" class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium whitespace-nowrap text-white hover:bg-ink/85">Prova la frase</a>
+        </div>
+      </article>
+
+      <article class="flex flex-wrap items-center gap-x-12 gap-y-5 bg-tomato px-gutter pt-9 pb-10">
+        <div class="min-w-0 flex-[999_1_min(560px,100%)]">
+          <h3 class="text-[22px] font-bold">PIN</h3>
+          <p class="code mt-2.5 mb-3 text-sample/[1.15]">047312</p>
+          <p class="max-w-160">Puoi generare un codice che contiene da 4 a 12 cifre. È consigliabile usarlo solo dove è richiesto un codice numerico.</p>
+        </div>
+        <div class="flex flex-[0_0_276px] flex-col items-start gap-3">
+          <strong class="text-3xl/[1.1] font-bold">19 bit</strong>
+          <a href="#demo" data-try="pin" class="inline-flex min-h-12 items-center rounded-full bg-ink px-6 font-medium whitespace-nowrap text-white hover:bg-ink/85">Prova il PIN</a>
+        </div>
+      </article>
+    </section>
+
+    <section class="bg-ink px-gutter py-26 text-white">
+      <h2 class="title">Il popup si apre con il mouse o la tastiera</h2>
+      <div class="mt-16 grid grid-cols-[repeat(auto-fit,minmax(min(330px,100%),1fr))] gap-x-14 gap-y-12 [&_kbd]:inline-flex [&_kbd]:h-15 [&_kbd]:items-center [&_kbd]:rounded-[14px] [&_kbd]:px-4.5 [&_kbd]:font-sans [&_kbd]:text-ink">
+        <div>
+          <div class="flex h-21 items-center"><span class="rounded-[14px] bg-white px-5 py-3.5 text-xl font-medium text-ink">Genera una password…</span></div>
+          <p class="mt-4.5">Il comando compare nel menu contestuale quando fai clic destro in un campo di testo. L'estensione non legge né compila il campo, perciò devi incollare il risultato manualmente.</p>
+        </div>
+        <div>
+          <div class="flex h-21 items-center gap-2 text-xl font-bold"><kbd class="bg-sun">Alt</kbd><kbd class="bg-sun">Shift</kbd><kbd class="bg-sun">G</kbd></div>
+          <p class="mt-4.5">Questa combinazione apre il popup e su Mac corrisponde a Opzione + Maiusc + G. Se è già occupata, puoi cambiarla nella pagina delle scorciatoie delle estensioni.</p>
+        </div>
+        <div>
+          <div class="flex h-21 items-center gap-2 text-xl font-bold"><kbd class="bg-candy">Alt</kbd><kbd class="bg-candy">R</kbd></div>
+          <p class="mt-4.5">Quando il popup è aperto, questa scorciatoia genera un altro risultato.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" class="bg-white px-gutter py-26 text-xl">
+      <h2 class="title">L'estensione non invia richieste di rete</h2>
+      <p class="mt-7 max-w-205">Il browser concede all'estensione tre permessi, che vengono usati per le funzioni descritte di seguito.</p>
+      <dl class="mt-12 border-b-3 *:flex *:flex-wrap *:items-baseline *:gap-x-10 *:gap-y-1 *:border-t-3 *:py-5.5 [&_dt]:flex-[1_1_300px] [&_dt]:text-[clamp(24px,3vw,42px)]/[1.2] [&_dd]:flex-[1_1_min(480px,100%)]">
+        <div><dt class="code">storage</dt><dd>Le preferenze vengono salvate sul dispositivo. Il salvataggio non comprende le password generate.</dd></div>
+        <div><dt class="code">contextMenus</dt><dd>Il comando che apre il popup viene aggiunto al menu contestuale.</dd></div>
+        <div><dt class="code">clipboardWrite</dt><dd>Il risultato viene copiato negli appunti quando premi il pulsante di copia.</dd></div>
+      </dl>
+      <p class="mt-8 max-w-205">Se chiudi il popup senza copiare il risultato, non puoi più recuperarlo. Il testo copiato può rimanere negli appunti del sistema anche dopo la chiusura del popup.</p>
+    </section>
+
+    <section id="installa" class="bg-mint px-gutter pt-26 pb-24">
+      <h2 class="title">Installa in quattro passaggi</h2>
+      <div role="group" aria-label="Metodo di installazione" class="mt-8 inline-flex rounded-full bg-ink p-1.25 font-medium text-white *:min-h-13 *:rounded-full *:px-6.5 *:aria-pressed:bg-white *:aria-pressed:text-ink">
+        <button type="button" data-method="zip" aria-pressed="true">Usa il file ZIP</button>
+        <button type="button" data-method="git" aria-pressed="false">Usa git</button>
+      </div>
+      <ol class="mt-14 grid grid-cols-[repeat(auto-fit,minmax(min(270px,100%),1fr))] gap-x-9 gap-y-10 text-[19px] [&_p]:mt-3 [&_span]:block [&_span]:font-display [&_span]:text-[120px]/none">
+        <li>
+          <span aria-hidden="true">1</span>
+          <p data-install="zip">Scarica il file ZIP ed estrai il contenuto in una cartella permanente.</p>
+          <div data-install="git" hidden>
+            <p>Clona il repository con questo comando.</p>
+            <code class="mt-2 block font-mono text-[15px]/[1.6] font-stretch-75% wrap-anywhere select-all">git clone https://github.com/maurodam/password-generator-extension.git</code>
+          </div>
+        </li>
+        <li>
+          <span aria-hidden="true">2</span>
+          <p>Apri <strong>chrome://extensions</strong> in Chrome o <strong>brave://extensions</strong> in Brave, poi attiva <strong>Modalità sviluppatore</strong>.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">3</span>
+          <p>Premi <strong>Carica estensione non pacchettizzata</strong> e seleziona la cartella <strong>extension</strong>.</p>
+        </li>
+        <li>
+          <span aria-hidden="true">4</span>
+          <p>Fissa l'icona dell'estensione nella barra degli strumenti.</p>
+        </li>
+      </ol>
+      <div class="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4.5">
+        <a href="https://github.com/maurodam/password-generator-extension/archive/refs/heads/main.zip" class="inline-flex min-h-16 items-center rounded-full bg-ink px-8.5 text-xl font-bold text-white hover:bg-ink/85">Scarica il file ZIP</a>
+        <p class="flex-[1_1_300px]">L'estensione è compatibile con Brave e con Chrome a partire dalla versione 127. I file scaricati sono già compilati.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-mint px-gutter pb-8 text-base">
+    <div class="flex flex-wrap justify-between gap-x-8 gap-y-2 border-t-3 pt-5.5 [&_a]:underline [&_a]:underline-offset-4">
+      <p>I dizionari BIP39 provengono da @scure/bip39 e sono distribuiti con <a href="https://github.com/maurodam/password-generator-extension/blob/main/extension/words/LICENSE">licenza MIT</a>.</p>
+      <p class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="https://github.com/maurodam/password-generator-extension#readme">Leggi la guida completa</a>
+        <a href="https://github.com/maurodam/password-generator-extension">Consulta il codice su GitHub</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

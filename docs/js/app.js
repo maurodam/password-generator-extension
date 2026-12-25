@@ -8,7 +8,10 @@ const SETS = {
   lowercase: 'abcdefghijklmnopqrstuvwxyz',
 };
 const LIMITS = { custom: [4, 128], phrase: [4, 10], pin: [4, 12] };
-const RATINGS = ['Debole', 'Moderata', 'Forte', 'Molto forte'];
+const locale = document.documentElement.lang;
+const localize = (en, it) => locale === 'it' ? it : en;
+const wordCount = localize('2,048', '2.048');
+const RATINGS = localize(['Weak', 'Moderate', 'Strong', 'Very strong'], ['Debole', 'Moderata', 'Forte', 'Molto forte']);
 const REEL_COLORS = { digit: 'bg-sky', symbol: 'bg-candy', text: 'bg-white' };
 const TEXT_COLORS = { digit: 'text-(--digit)', symbol: 'text-(--symbol)', text: '' };
 
@@ -17,7 +20,7 @@ const state = {
   sizes: { custom: 16, phrase: 6, pin: 6 },
   flags: { lowercase: true, uppercase: true, digits: true, special: true, exclude: false, caps: false, number: false },
   symbols: SETS.special,
-  language: 'it',
+  language: locale,
   separator: '-',
   masked: false,
   invalidAmount: false,
@@ -48,9 +51,9 @@ function generateApple() {
     value: chars.join('').match(/.{6}/g).join('-'),
     reels: chars.map((text) => ({ text, from: Object.values(SETS).find((set) => set.includes(text)) })),
     count: 18n * 17n * 26n ** 17n * 10n,
-    drawn: 'La password contiene 18 caratteri divisi in tre blocchi.',
+    drawn: localize('The password contains 18 characters in three groups.', 'La password contiene 18 caratteri divisi in tre blocchi.'),
     formula: [['18 × 17 × 26', 17], [' × 10']],
-    note: 'Il calcolo considera le posizioni della maiuscola e della cifra, oltre ai caratteri possibili.',
+    note: localize('The calculation accounts for the positions of the uppercase letter and the digit as well as the possible characters.', 'Il calcolo considera le posizioni della maiuscola e della cifra, oltre ai caratteri possibili.'),
   };
 }
 
@@ -64,9 +67,12 @@ function generatePhrase() {
     value: reels.map((reel) => reel.text).join(state.separator),
     reels,
     count: 2048n ** BigInt(size) * (number ? 100n : 1n),
-    drawn: `La frase contiene ${size} parole estratte da un elenco di 2.048${number ? ', seguite da due cifre casuali.' : '.'}`,
-    formula: number ? [['2.048', size], [' × 100']] : [['2.048', size]],
-    note: 'Il separatore e le iniziali maiuscole non aumentano la stima.',
+    drawn: localize(
+      `The passphrase contains ${size} words from a list of ${wordCount}${number ? ', followed by two random digits.' : '.'}`,
+      `La frase contiene ${size} parole estratte da un elenco di ${wordCount}${number ? ', seguite da due cifre casuali.' : '.'}`,
+    ),
+    formula: number ? [[wordCount, size], [' × 100']] : [[wordCount, size]],
+    note: localize('The separator and capitalization don’t increase the estimate.', 'Il separatore e le iniziali maiuscole non aumentano la stima.'),
   };
 }
 
@@ -76,11 +82,11 @@ function characterSets() {
   for (const [name, chars] of Object.entries(SETS)) {
     if (!state.flags[name]) continue;
     if (name === 'special') {
-      if (!/^[!-~]+$/.test(state.symbols) || /[a-z0-9]/i.test(state.symbols)) throw new Error('Inserisci solo simboli ASCII, senza spazi.');
+      if (!/^[!-~]+$/.test(state.symbols) || /[a-z0-9]/i.test(state.symbols)) throw new Error(localize('Enter only ASCII symbols, without spaces.', 'Inserisci solo simboli ASCII, senza spazi.'));
       sets.push([...new Set(state.symbols)].join(''));
     } else sets.push(state.flags.exclude ? chars.replace(/[0O1lI]/g, '') : chars);
   }
-  if (!sets.length) throw new Error('Seleziona almeno un tipo di carattere.');
+  if (!sets.length) throw new Error(localize('Select at least one character type.', 'Seleziona almeno un tipo di carattere.'));
   return sets;
 }
 
@@ -107,13 +113,18 @@ function generateCharacters() {
     value: chars.join(''),
     reels: chars.map((text) => ({ text, from: all })),
     count,
-    drawn: pin ? `Il PIN contiene ${size} cifre e può iniziare con zero.` : `La password contiene ${size} caratteri scelti da un insieme di ${all.length}.`,
+    drawn: pin
+      ? localize(`The PIN contains ${size} digits and can start with zero.`, `Il PIN contiene ${size} cifre e può iniziare con zero.`)
+      : localize(
+          `The password contains ${size} characters drawn from a set of ${all.length}.`,
+          `La password contiene ${size} caratteri scelti da un insieme di ${all.length}.`,
+        ),
     formula: [[String(all.length), size]],
     note: pin
-      ? 'Ogni posizione può contenere dieci cifre diverse.'
+      ? localize('Each position can hold any of ten digits.', 'Ogni posizione può contenere dieci cifre diverse.')
       : sets.length > 1
-        ? 'Dal calcolo sono escluse le combinazioni in cui manca una delle categorie selezionate.'
-        : 'Il calcolo considera una sola categoria di caratteri.',
+        ? localize('The calculation excludes combinations that omit any selected character type.', 'Dal calcolo sono escluse le combinazioni in cui manca una delle categorie selezionate.')
+        : localize('The calculation uses a single character type.', 'Il calcolo considera una sola categoria di caratteri.'),
   };
 }
 
@@ -144,9 +155,9 @@ function renderPowers(node, terms) {
 
 function describeTotal(count) {
   const digits = String(count);
-  if (digits.length < 10) return [[digits.replace(/\B(?=(\d{3})+$)/g, '.')]];
+  if (digits.length < 10) return [[count.toLocaleString(locale)]];
   const [mantissa, exponent] = Number(count).toExponential(1).split('e+');
-  return [[`${mantissa.replace('.', ',')} × 10`, exponent]];
+  return [[`${localize(mantissa, mantissa.replace('.', ','))} × 10`, exponent]];
 }
 
 function render() {
@@ -162,7 +173,7 @@ function render() {
   const text = masked ? '••••••••••••' : (value ?? '');
   $('#result').replaceChildren(...(has ? text.match(/[0-9]+|[a-z•]+|[^a-z0-9•]+/gi) : []).map((part) => element('span', TEXT_COLORS[kindOf(part)], part)));
   $('#result').toggleAttribute('data-long', text.length > 44);
-  const maskLabel = masked ? 'Mostra' : 'Nascondi';
+  const maskLabel = masked ? localize('Show', 'Mostra') : localize('Hide', 'Nascondi');
   $('#mask').disabled = !has;
   $('#mask').title = maskLabel;
   $('#mask').setAttribute('aria-label', maskLabel);
@@ -173,7 +184,7 @@ function render() {
   $('#rating').textContent = RATINGS[level];
   $('#rating').style.color = tone;
   [...$('#meter').children].forEach((bar, i) => (bar.style.backgroundColor = i <= level ? tone : ''));
-  $('#status').textContent = error ?? (format === 'pin' ? 'Usa il PIN solo dove è richiesto un codice numerico.' : level === 0 ? 'Facile da indovinare. Aumenta la lunghezza.' : '');
+  $('#status').textContent = error ?? (format === 'pin' ? localize('Use a PIN only when a numeric code is required.', 'Usa il PIN solo dove è richiesto un codice numerico.') : level === 0 ? localize('Easy to guess. Increase the length.', 'Facile da indovinare. Aumenta la lunghezza.') : '');
 
   // Popup options
   $(`[name=format][value=${format}]`).checked = true;
@@ -183,7 +194,7 @@ function render() {
   if (format !== 'apple') {
     const [min, max] = LIMITS[format];
     const size = state.sizes[format];
-    $('#size-label').textContent = format === 'phrase' ? 'Parole' : 'Lunghezza';
+    $('#size-label').textContent = format === 'phrase' ? localize('Words', 'Parole') : localize('Length', 'Lunghezza');
     for (const input of [$('#amount'), $('#size')]) {
       input.min = min;
       input.max = max;
@@ -199,7 +210,11 @@ function render() {
   renderPowers($('#formula'), result.formula ?? []);
   $('#formula-note').textContent = result.note ?? '';
   const total = describeTotal(count);
-  $('#total-label').textContent = `Il numero di risultati possibili è${total[0].length > 1 ? ' circa' : ''}`;
+  const approximate = total[0].length > 1;
+  $('#total-label').textContent = localize(
+    `The number of possible results is${approximate ? ' about' : ''}`,
+    `Il numero di risultati possibili è${approximate ? ' circa' : ''}`,
+  );
   renderPowers($('#total'), total);
   $('#marker').style.left = `${Math.min(exact, 128) / 1.28}%`;
 }
@@ -254,7 +269,7 @@ function renderReels() {
 
 /* Copy */
 
-const copyLabel = () => ({ pin: 'Copia PIN', phrase: 'Copia frase' })[state.format] ?? 'Copia password';
+const copyLabel = () => ({ pin: localize('Copy PIN', 'Copia PIN'), phrase: localize('Copy phrase', 'Copia frase') })[state.format] ?? localize('Copy password', 'Copia password');
 
 function resetCopy() {
   clearTimeout(copyTimer);
@@ -267,12 +282,12 @@ $('#copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(copied.value);
   } catch {
-    if (copied === result) $('#status').textContent = 'Copia non riuscita. Mostra e seleziona il testo per copiarlo.';
+    if (copied === result) $('#status').textContent = localize('Copy failed. Reveal and select the text to copy it.', 'Copia non riuscita. Mostra e seleziona il testo per copiarlo.');
     return;
   }
   if (copied !== result) return;
   $('#copy').setAttribute('data-done', '');
-  $('#copy-label').textContent = 'Copiato!';
+  $('#copy-label').textContent = localize('Copied!', 'Copiato!');
   clearTimeout(copyTimer);
   copyTimer = setTimeout(resetCopy, 1800);
 });
@@ -333,7 +348,7 @@ $('#mask').addEventListener('click', () => {
 $('#theme').addEventListener('click', (event) => {
   const dark = $('#popup').dataset.theme !== 'dark';
   $('#popup').dataset.theme = dark ? 'dark' : 'light';
-  event.target.textContent = dark ? 'Passa al tema chiaro' : 'Passa al tema scuro';
+  event.target.textContent = dark ? localize('Switch to light mode', 'Passa al tema chiaro') : localize('Switch to dark mode', 'Passa al tema scuro');
 });
 $('#popup').addEventListener('keydown', (event) => {
   if (!event.altKey || event.code !== 'KeyR' || event.repeat) return;
